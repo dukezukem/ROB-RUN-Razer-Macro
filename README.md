@@ -1,8 +1,8 @@
-# ROB RUN - recoil macros for Razer and Logitech mice (all full-auto guns)
+# ROB RUN - Razer recoil macros (all full-auto guns)
 
-This pack has a macro for every full-auto gun in ROB RUN. A macro fires one full spray (holds the left mouse button) and pulls the mouse down along the gun's recoil pattern, so the shots stay on target.
+This pack has a Razer Synapse macro for every full-auto gun in ROB RUN. A macro fires one full spray (holds the left mouse button) and pulls the mouse down along the gun's recoil pattern, so the shots stay on target.
 
-The patterns come from the ROB RUN game files (as shown on robrun.city). Each Mk has its own pattern and its own magazine size. The Razer pull is split into 10 ms steps and ends with a left-click release. The Logitech script moves the mouse once per shot for the length of one magazine.
+The patterns come from the ROB RUN game files (as shown on robrun.city). Each Mk has its own pattern and its own magazine size. The pull is split into 10 ms steps and ends with a left-click release.
 
 ## Guns in this pack
 
@@ -26,9 +26,8 @@ Semi-auto guns are not in this pack: DP-9, DRM-14, Harris 500, LBR-44, ORDR-12, 
 | --- | --- |
 | `Synapse4/` | Razer Synapse 4 macros: `ROB_RUN_<Gun>_Mk<1-3>_NoRecoil_Synapse4.xml` |
 | `Synapse3/` | Razer Synapse 3 macros: same names, `_Synapse3.xml` |
-| `Logitech/` | Logitech G HUB Lua scripts: `ROB_RUN_<Gun>_Mk<1-3>_NoRecoil_Logitech.lua` |
-| `make_macro.py` | Script that builds the Razer XML files for your own mouse and sensitivity |
-| `make_logitech.py` | Script that builds the Logitech Lua files for your own mouse and sensitivity |
+| `make_macro.py` | Script that builds the XML files for your own mouse and sensitivity |
+| `ROB_RUN_Razer_Macro_Pack.zip` | This pack as one zip file |
 
 Each gun has one file for each Mk it has (Mk1, Mk2, Mk3; some guns have only Mk1-Mk2 or Mk1). Pick the file for the Mk of the gun in your loadout.
 
@@ -47,20 +46,6 @@ You can import several macros and move the one you need to the side button befor
 
 Synapse 3: use the import icon at the top of the macro list with a file from `Synapse3/`, then assign the macro to a side button the same way. Synapse 3 and Synapse 4 files are not interchangeable.
 
-## Install (Logitech G HUB, G Pro X Superlight 2 and other G mice)
-
-G HUB cannot import macro files. The Logitech files are Lua scripts. They work on the Superlight 2 and other Logitech G mice that G HUB supports.
-
-1. Open Logitech G HUB. Pick the **ROB RUN** profile (or the **Desktop** profile and make it persistent).
-2. Click the mouse, then open the scripting editor (the **< / >** icon on the profile bar).
-3. Click **Create new Lua script**, give it a name.
-4. Open **Script -> Import**, pick the file for your gun and Mk, for example `Logitech/ROB_RUN_MC10_Mk1_NoRecoil_Logitech.lua`.
-5. Click **Save** and then **Run** (the script must show as running).
-6. Turn off Onboard Memory mode for the mouse while you use the script.
-7. In game, **hold the left mouse button** to shoot. The script pulls the mouse for one full magazine. If you let go of the left button early, the pull stops too.
-
-The script does not press the mouse button. The gun fires from your own left click. One script runs at a time, so load the file for the gun you use, or use one script per game profile.
-
 ## Tune it for your mouse
 
 Fire at a wall from about 10 m and look at the bullet line:
@@ -73,7 +58,6 @@ Rebuild the file with your numbers, import it again, and delete the old macro:
 
 ```
 python3 make_macro.py --weapon mc-10 --mk 1 --dpi 800 --cm360 25 --strength 1.0 --out my_mc10.xml
-python3 make_logitech.py --weapon mc-10 --mk 1 --dpi 800 --cm360 25 --strength 1.0 --out my_mc10.lua
 ```
 
 - `--weapon`: gun key from the list: `kl-545`, `ap-scalar`, `cb45`, `jp-7`, `mc-10`, `rc-5-56`, `sr-reaper`, `star-h`, `tag-12k`.
@@ -81,15 +65,14 @@ python3 make_logitech.py --weapon mc-10 --mk 1 --dpi 800 --cm360 25 --strength 1
 - `--dpi`: your mouse DPI.
 - `--cm360`: the mouse distance in cm for a full 360 turn with your in-game General Sensitivity. Measure it once in game.
 - `--strength`: fine tune. Start at 1.0; try 0.8 to 1.2.
-- `--version 3` for Synapse 3 (default is 4). Only for `make_macro.py`.
+- `--version 3` for Synapse 3 (default is 4).
 - `--all --outdir ROB_RUN_Macros` rebuilds the whole pack.
 
 Aiming down sights (ADS) uses a different sensitivity, so it may need its own file with a different `--cm360`.
 
 ## Notes
 
-- The macro holds the left mouse button for the whole spray. If you tap the side button, the gun still fires all rounds in the magazine. The Logitech script works the other way: you hold the left button yourself, and the script only moves the mouse.
-- Logitech: the script needs G HUB running and the correct profile active. G HUB sends the mouse moves itself, and game input settings can change the result.
+- The macro holds the left mouse button for the whole spray. If you tap the side button, the gun still fires all rounds in the magazine.
 - Some Synapse 4 versions had a bug where relative mouse movement does nothing or jumps to the corner. If the crosshair does not move, update Synapse first.
 - Macros like this can break the game rules of ROB RUN. Use it at your own risk; your account can be banned.
-- The files were checked for valid XML / Lua syntax only. They were not tested in Synapse, G HUB or in the game here.
+- The files were checked for valid XML syntax only. They were not tested in Synapse or in the game here.
